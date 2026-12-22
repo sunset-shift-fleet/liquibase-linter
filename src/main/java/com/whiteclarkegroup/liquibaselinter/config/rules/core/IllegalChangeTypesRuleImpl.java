@@ -22,8 +22,11 @@ public class IllegalChangeTypesRuleImpl extends AbstractLintRule implements Chan
 
     @Override
     public boolean invalid(Change change) {
-        return ruleConfig.getValues() != null && ruleConfig.getValues().stream()
-            .anyMatch(illegal -> getChangeName(change).equals(illegal) || getChangeClassName(change).equals(illegal));
+        if (ruleConfig.getValues() != null) {
+            return ruleConfig.getValues().stream()
+                .anyMatch(illegal -> getChangeName(change).equals(illegal) || getChangeClassName(change).equals(illegal));
+        }
+        return false;
     }
 
     private String getChangeClassName(Change change) {

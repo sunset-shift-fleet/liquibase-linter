@@ -37,8 +37,8 @@ public class TableNameRuleImpl extends AbstractLintRule implements ChangeRule<Ab
     }
 
     private String getTableName(AbstractChange change) {
-        if (change instanceof CreateTableChange tableChange) {
-            return tableChange.getTableName();
+        if (change instanceof CreateTableChange) {
+            return ((CreateTableChange) change).getTableName();
         } else {
             return ((RenameTableChange) change).getNewTableName();
         }

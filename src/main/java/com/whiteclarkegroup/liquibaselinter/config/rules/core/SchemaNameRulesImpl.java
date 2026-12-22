@@ -19,80 +19,80 @@ public class SchemaNameRulesImpl {
     }
 
     private static Collection<String> getSchemaName(AbstractChange change) {
-        if (change instanceof AbstractModifyDataChange dataChange2) {
-            return Collections.singletonList(dataChange2.getSchemaName());
-        } else if (change instanceof AddAutoIncrementChange incrementChange) {
-            return Collections.singletonList(incrementChange.getSchemaName());
-        } else if (change instanceof AddColumnChange columnChange3) {
-            return Collections.singletonList(columnChange3.getSchemaName());
-        } else if (change instanceof AddDefaultValueChange valueChange1) {
-            return Collections.singletonList(valueChange1.getSchemaName());
-        } else if (change instanceof AddForeignKeyConstraintChange constraintChange5) {
-            return Arrays.asList(constraintChange5.getBaseTableSchemaName(), constraintChange5.getReferencedTableSchemaName());
-        } else if (change instanceof AddLookupTableChange tableChange3) {
-            return Arrays.asList(tableChange3.getExistingTableSchemaName(), tableChange3.getNewTableSchemaName());
-        } else if (change instanceof AddNotNullConstraintChange constraintChange4) {
-            return Collections.singletonList(constraintChange4.getSchemaName());
-        } else if (change instanceof AddPrimaryKeyChange keyChange1) {
-            return Collections.singletonList(keyChange1.getSchemaName());
-        } else if (change instanceof AddUniqueConstraintChange constraintChange3) {
-            return Collections.singletonList(constraintChange3.getSchemaName());
-        } else if (change instanceof AlterSequenceChange sequenceChange3) {
-            return Collections.singletonList(sequenceChange3.getSchemaName());
-        } else if (change instanceof CreateIndexChange indexChange1) {
-            return Collections.singletonList(indexChange1.getSchemaName());
-        } else if (change instanceof CreateProcedureChange procedureChange1) {
-            return Collections.singletonList(procedureChange1.getSchemaName());
-        } else if (change instanceof CreateSequenceChange sequenceChange2) {
-            return Collections.singletonList(sequenceChange2.getSchemaName());
-        } else if (change instanceof CreateTableChange tableChange2) {
-            return Collections.singletonList(tableChange2.getSchemaName());
-        } else if (change instanceof CreateViewChange viewChange2) {
-            return Collections.singletonList(viewChange2.getSchemaName());
-        } else if (change instanceof DropAllForeignKeyConstraintsChange constraintsChange) {
-            return Collections.singletonList(constraintsChange.getBaseTableSchemaName());
-        } else if (change instanceof DropColumnChange columnChange2) {
-            return Collections.singletonList(columnChange2.getSchemaName());
-        } else if (change instanceof DropDefaultValueChange valueChange) {
-            return Collections.singletonList(valueChange.getSchemaName());
-        } else if (change instanceof DropForeignKeyConstraintChange constraintChange2) {
-            return Collections.singletonList(constraintChange2.getBaseTableSchemaName());
-        } else if (change instanceof DropIndexChange indexChange) {
-            return Collections.singletonList(indexChange.getSchemaName());
-        } else if (change instanceof DropNotNullConstraintChange constraintChange1) {
-            return Collections.singletonList(constraintChange1.getSchemaName());
-        } else if (change instanceof DropPrimaryKeyChange keyChange) {
-            return Collections.singletonList(keyChange.getSchemaName());
-        } else if (change instanceof DropProcedureChange procedureChange) {
-            return Collections.singletonList(procedureChange.getSchemaName());
-        } else if (change instanceof DropSequenceChange sequenceChange1) {
-            return Collections.singletonList(sequenceChange1.getSchemaName());
-        } else if (change instanceof DropTableChange tableChange1) {
-            return Collections.singletonList(tableChange1.getSchemaName());
-        } else if (change instanceof DropUniqueConstraintChange constraintChange) {
-            return Collections.singletonList(constraintChange.getSchemaName());
-        } else if (change instanceof DropViewChange viewChange1) {
-            return Collections.singletonList(viewChange1.getSchemaName());
-        } else if (change instanceof InsertDataChange dataChange1) {
-            return Collections.singletonList(dataChange1.getSchemaName());
-        } else if (change instanceof LoadDataChange dataChange) {
-            return Collections.singletonList(dataChange.getSchemaName());
-        } else if (change instanceof MergeColumnChange columnChange1) {
-            return Collections.singletonList(columnChange1.getSchemaName());
-        } else if (change instanceof ModifyDataTypeChange typeChange) {
-            return Collections.singletonList(typeChange.getSchemaName());
-        } else if (change instanceof RenameColumnChange columnChange) {
-            return Collections.singletonList(columnChange.getSchemaName());
-        } else if (change instanceof RenameSequenceChange sequenceChange) {
-            return Collections.singletonList(sequenceChange.getSchemaName());
-        } else if (change instanceof RenameTableChange tableChange) {
-            return Collections.singletonList(tableChange.getSchemaName());
-        } else if (change instanceof RenameViewChange viewChange) {
-            return Collections.singletonList(viewChange.getSchemaName());
-        } else if (change instanceof SetColumnRemarksChange remarksChange1) {
-            return Collections.singletonList(remarksChange1.getSchemaName());
-        } else if (change instanceof SetTableRemarksChange remarksChange) {
-            return Collections.singletonList(remarksChange.getSchemaName());
+        if (change instanceof AbstractModifyDataChange) {
+            return Collections.singletonList(((AbstractModifyDataChange) change).getSchemaName());
+        } else if (change instanceof AddAutoIncrementChange) {
+            return Collections.singletonList(((AddAutoIncrementChange) change).getSchemaName());
+        } else if (change instanceof AddColumnChange) {
+            return Collections.singletonList(((AddColumnChange) change).getSchemaName());
+        } else if (change instanceof AddDefaultValueChange) {
+            return Collections.singletonList(((AddDefaultValueChange) change).getSchemaName());
+        } else if (change instanceof AddForeignKeyConstraintChange) {
+            return Arrays.asList(((AddForeignKeyConstraintChange) change).getBaseTableSchemaName(), ((AddForeignKeyConstraintChange) change).getReferencedTableSchemaName());
+        } else if (change instanceof AddLookupTableChange) {
+            return Arrays.asList(((AddLookupTableChange) change).getExistingTableSchemaName(), ((AddLookupTableChange) change).getNewTableSchemaName());
+        } else if (change instanceof AddNotNullConstraintChange) {
+            return Collections.singletonList(((AddNotNullConstraintChange) change).getSchemaName());
+        } else if (change instanceof AddPrimaryKeyChange) {
+            return Collections.singletonList(((AddPrimaryKeyChange) change).getSchemaName());
+        } else if (change instanceof AddUniqueConstraintChange) {
+            return Collections.singletonList(((AddUniqueConstraintChange) change).getSchemaName());
+        } else if (change instanceof AlterSequenceChange) {
+            return Collections.singletonList(((AlterSequenceChange) change).getSchemaName());
+        } else if (change instanceof CreateIndexChange) {
+            return Collections.singletonList(((CreateIndexChange) change).getSchemaName());
+        } else if (change instanceof CreateProcedureChange) {
+            return Collections.singletonList(((CreateProcedureChange) change).getSchemaName());
+        } else if (change instanceof CreateSequenceChange) {
+            return Collections.singletonList(((CreateSequenceChange) change).getSchemaName());
+        } else if (change instanceof CreateTableChange) {
+            return Collections.singletonList(((CreateTableChange) change).getSchemaName());
+        } else if (change instanceof CreateViewChange) {
+            return Collections.singletonList(((CreateViewChange) change).getSchemaName());
+        } else if (change instanceof DropAllForeignKeyConstraintsChange) {
+            return Collections.singletonList(((DropAllForeignKeyConstraintsChange) change).getBaseTableSchemaName());
+        } else if (change instanceof DropColumnChange) {
+            return Collections.singletonList(((DropColumnChange) change).getSchemaName());
+        } else if (change instanceof DropDefaultValueChange) {
+            return Collections.singletonList(((DropDefaultValueChange) change).getSchemaName());
+        } else if (change instanceof DropForeignKeyConstraintChange) {
+            return Collections.singletonList(((DropForeignKeyConstraintChange) change).getBaseTableSchemaName());
+        } else if (change instanceof DropIndexChange) {
+            return Collections.singletonList(((DropIndexChange) change).getSchemaName());
+        } else if (change instanceof DropNotNullConstraintChange) {
+            return Collections.singletonList(((DropNotNullConstraintChange) change).getSchemaName());
+        } else if (change instanceof DropPrimaryKeyChange) {
+            return Collections.singletonList(((DropPrimaryKeyChange) change).getSchemaName());
+        } else if (change instanceof DropProcedureChange) {
+            return Collections.singletonList(((DropProcedureChange) change).getSchemaName());
+        } else if (change instanceof DropSequenceChange) {
+            return Collections.singletonList(((DropSequenceChange) change).getSchemaName());
+        } else if (change instanceof DropTableChange) {
+            return Collections.singletonList(((DropTableChange) change).getSchemaName());
+        } else if (change instanceof DropUniqueConstraintChange) {
+            return Collections.singletonList(((DropUniqueConstraintChange) change).getSchemaName());
+        } else if (change instanceof DropViewChange) {
+            return Collections.singletonList(((DropViewChange) change).getSchemaName());
+        } else if (change instanceof InsertDataChange) {
+            return Collections.singletonList(((InsertDataChange) change).getSchemaName());
+        } else if (change instanceof LoadDataChange) {
+            return Collections.singletonList(((LoadDataChange) change).getSchemaName());
+        } else if (change instanceof MergeColumnChange) {
+            return Collections.singletonList(((MergeColumnChange) change).getSchemaName());
+        } else if (change instanceof ModifyDataTypeChange) {
+            return Collections.singletonList(((ModifyDataTypeChange) change).getSchemaName());
+        } else if (change instanceof RenameColumnChange) {
+            return Collections.singletonList(((RenameColumnChange) change).getSchemaName());
+        } else if (change instanceof RenameSequenceChange) {
+            return Collections.singletonList(((RenameSequenceChange) change).getSchemaName());
+        } else if (change instanceof RenameTableChange) {
+            return Collections.singletonList(((RenameTableChange) change).getSchemaName());
+        } else if (change instanceof RenameViewChange) {
+            return Collections.singletonList(((RenameViewChange) change).getSchemaName());
+        } else if (change instanceof SetColumnRemarksChange) {
+            return Collections.singletonList(((SetColumnRemarksChange) change).getSchemaName());
+        } else if (change instanceof SetTableRemarksChange) {
+            return Collections.singletonList(((SetTableRemarksChange) change).getSchemaName());
         }
         return Collections.emptyList();
     }

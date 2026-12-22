@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @JsonDeserialize(builder = Config.Builder.class)
-public final class Config {
+public class Config {
 
     private final Pattern ignoreContextPattern;
     private final Pattern ignoreFilesPattern;
@@ -176,8 +176,8 @@ public final class Config {
             final Map<String, Object> config = jsonParser.readValueAs(VALUE_TYPE_REF);
             final ImmutableListMultimap.Builder<String, RuleConfig> ruleConfigs = new ImmutableListMultimap.Builder<>();
             config.forEach((key, value) -> {
-                if (value instanceof List list) {
-                    list.forEach(item -> populateConfigValue(ruleConfigs, key, item));
+                if (value instanceof List) {
+                    ((List) value).forEach(item -> populateConfigValue(ruleConfigs, key, item));
                 } else {
                     populateConfigValue(ruleConfigs, key, value);
                 }

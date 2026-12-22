@@ -7,7 +7,7 @@ import liquibase.changelog.DatabaseChangeLog;
 
 import java.util.Optional;
 
-public final class ConditionHelper {
+public class ConditionHelper {
 
     private ConditionHelper() {
 
@@ -31,7 +31,7 @@ public final class ConditionHelper {
             .orElse(true);
     }
 
-    private static final class ConditionContext {
+    private static class ConditionContext {
         private final DatabaseChangeLog changeLog;
         private final ChangeSet changeSet;
         private final Change change;

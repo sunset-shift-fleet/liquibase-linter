@@ -17,12 +17,14 @@ public class HasCommentRuleImpl extends AbstractLintRule implements ChangeSetRul
 
     @Override
     public boolean invalid(ChangeSet changeSet) {
-        /*
-        https://github.com/whiteclarkegroup/liquibase-linter/issues/90
-        tagDatabase changes cannot have any siblings in a changeSet - not even comments
-        so we have to make an exception here
-         */
-        return !changeSet.getChanges().stream().anyMatch(change -> change instanceof TagDatabaseChange)
-            && checkNotBlank(changeSet.getComments());
+        if (changeSet.getChanges().stream().anyMatch(change -> change instanceof TagDatabaseChange)) {
+            /*
+            https://github.com/whiteclarkegroup/liquibase-linter/issues/90
+            tagDatabase changes cannot have any siblings in a changeSet - not even comments
+            so we have to make an exception here
+             */
+            return false;
+        }
+        return checkNotBlank(changeSet.getComments());
     }
 }

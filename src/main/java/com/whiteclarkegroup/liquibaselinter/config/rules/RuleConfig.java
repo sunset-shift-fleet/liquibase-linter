@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 @JsonDeserialize(builder = RuleConfig.RuleConfigBuilder.class)
-public final class RuleConfig {
+public class RuleConfig {
 
     private static final String DYNAMIC_VALUE = "{{value}}";
 
@@ -37,11 +37,11 @@ public final class RuleConfig {
     }
 
     public static RuleConfig enabled() {
-        return builder().withEnabled(true).build();
+        return RuleConfig.builder().withEnabled(true).build();
     }
 
     public static RuleConfig disabled() {
-        return builder().withEnabled(false).build();
+        return RuleConfig.builder().withEnabled(false).build();
     }
 
     public static RuleConfigBuilder builder() {
@@ -94,7 +94,7 @@ public final class RuleConfig {
     }
 
     public boolean hasPattern() {
-        return patternString != null && !"".equals(patternString);
+        return patternString != null && !patternString.equals("");
     }
 
     public String getEnableAfter() {
