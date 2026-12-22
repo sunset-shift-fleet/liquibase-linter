@@ -38,8 +38,8 @@ public class TableNameLengthRuleImpl extends AbstractLintRule implements ChangeR
     }
 
     private String getTableName(AbstractChange change) {
-        if (change instanceof CreateTableChange) {
-            return ((CreateTableChange) change).getTableName();
+        if (change instanceof CreateTableChange tableChange) {
+            return tableChange.getTableName();
         } else {
             return ((RenameTableChange) change).getNewTableName();
         }

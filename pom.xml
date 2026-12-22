@@ -71,12 +71,12 @@
         <yaml.version>1.26</yaml.version>
         <!-- plugins -->
         <maven.surefire.plugin.version>2.22.2</maven.surefire.plugin.version>
-        <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
+        <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <maven.release.plugin.version>2.5.3</maven.release.plugin.version>
         <maven.source.plugin.version>3.1.0</maven.source.plugin.version>
         <maven.javadoc.plugin.version>3.1.0</maven.javadoc.plugin.version>
         <maven.gpg.plugin.version>1.6</maven.gpg.plugin.version>
-        <maven.pmd.plugin.version>3.12.0</maven.pmd.plugin.version>
+        <maven.pmd.plugin.version>3.28.0</maven.pmd.plugin.version>
         <nexus.staging.maven.plugin.version>1.6.8</nexus.staging.maven.plugin.version>
     </properties>
 
@@ -150,8 +150,6 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven.compiler.plugin.version}</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
                     <annotationProcessorPaths>
                         <annotationProcessorPath>
                             <groupId>com.google.auto.service</groupId>
@@ -159,6 +157,7 @@
                             <version>${auto-service.version}</version>
                         </annotationProcessorPath>
                     </annotationProcessorPaths>
+                    <release>17</release>
                 </configuration>
             </plugin>
             <plugin>

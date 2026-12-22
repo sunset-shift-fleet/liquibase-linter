@@ -18,26 +18,26 @@ public class ObjectNameRulesImpl {
     }
 
     private static Collection<String> getObjectNames(AbstractChange change) {
-        if (change instanceof AddColumnChange) {
-            return ((AddColumnChange) change).getColumns().stream().map(ColumnConfig::getName).collect(Collectors.toList());
-        } else if (change instanceof AddForeignKeyConstraintChange) {
-            return Collections.singletonList(((AddForeignKeyConstraintChange) change).getConstraintName());
-        } else if (change instanceof AddPrimaryKeyChange) {
-            return Collections.singletonList(((AddPrimaryKeyChange) change).getConstraintName());
-        } else if (change instanceof AddUniqueConstraintChange) {
-            return Collections.singletonList(((AddUniqueConstraintChange) change).getConstraintName());
-        } else if (change instanceof CreateTableChange) {
-            return ((CreateTableChange) change).getColumns().stream().map(ColumnConfig::getName).collect(Collectors.toList());
-        } else if (change instanceof MergeColumnChange) {
-            return Collections.singletonList(((MergeColumnChange) change).getFinalColumnName());
-        } else if (change instanceof RenameColumnChange) {
-            return Collections.singletonList(((RenameColumnChange) change).getNewColumnName());
-        } else if (change instanceof RenameViewChange) {
-            return Collections.singletonList(((RenameViewChange) change).getNewViewName());
-        } else if (change instanceof CreateViewChange) {
-            return Collections.singletonList(((CreateViewChange) change).getViewName());
-        } else if (change instanceof CreateIndexChange) {
-            return Collections.singletonList(((CreateIndexChange) change).getIndexName());
+        if (change instanceof AddColumnChange columnChange2) {
+            return columnChange2.getColumns().stream().map(ColumnConfig::getName).collect(Collectors.toList());
+        } else if (change instanceof AddForeignKeyConstraintChange constraintChange1) {
+            return Collections.singletonList(constraintChange1.getConstraintName());
+        } else if (change instanceof AddPrimaryKeyChange keyChange) {
+            return Collections.singletonList(keyChange.getConstraintName());
+        } else if (change instanceof AddUniqueConstraintChange constraintChange) {
+            return Collections.singletonList(constraintChange.getConstraintName());
+        } else if (change instanceof CreateTableChange tableChange) {
+            return tableChange.getColumns().stream().map(ColumnConfig::getName).collect(Collectors.toList());
+        } else if (change instanceof MergeColumnChange columnChange1) {
+            return Collections.singletonList(columnChange1.getFinalColumnName());
+        } else if (change instanceof RenameColumnChange columnChange) {
+            return Collections.singletonList(columnChange.getNewColumnName());
+        } else if (change instanceof RenameViewChange viewChange1) {
+            return Collections.singletonList(viewChange1.getNewViewName());
+        } else if (change instanceof CreateViewChange viewChange) {
+            return Collections.singletonList(viewChange.getViewName());
+        } else if (change instanceof CreateIndexChange indexChange) {
+            return Collections.singletonList(indexChange.getIndexName());
         }
         return Collections.emptyList();
     }
