@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @JsonDeserialize(builder = Config.Builder.class)
-public class Config {
+public final class Config {
 
     private final Pattern ignoreContextPattern;
     private final Pattern ignoreFilesPattern;
