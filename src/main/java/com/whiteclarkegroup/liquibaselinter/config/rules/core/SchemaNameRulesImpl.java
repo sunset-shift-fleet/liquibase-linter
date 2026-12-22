@@ -12,7 +12,11 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.stream.Collectors;
 
-public class SchemaNameRulesImpl {
+public final class SchemaNameRulesImpl {
+
+    private SchemaNameRulesImpl() {
+        // holder of the schema name rules, not instantiable
+    }
 
     private static boolean doesSupport(AbstractChange change) {
         return !getSchemaName(change).isEmpty();

@@ -11,7 +11,11 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.stream.Collectors;
 
-public class ObjectNameRulesImpl {
+public final class ObjectNameRulesImpl {
+
+    private ObjectNameRulesImpl() {
+        // holder of the object name rules, not instantiable
+    }
 
     private static boolean doesSupport(AbstractChange change) {
         return !getObjectNames(change).isEmpty();

@@ -7,6 +7,7 @@ import liquibase.exception.ChangeLogParseException;
 public final class ChangeLogParseExceptionHelper {
 
     private ChangeLogParseExceptionHelper() {
+        // static helper, not instantiable
     }
 
     public static ChangeLogParseException build(DatabaseChangeLog databaseChangeLog, ChangeSet changeSet, String customMessage) {

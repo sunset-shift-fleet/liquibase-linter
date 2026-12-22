@@ -168,7 +168,7 @@ public class Config {
     static class RuleConfigDeserializer extends JsonDeserializer<Object> {
 
         private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
-        private static final TypeReference<Map<String, Object>> VALUE_TYPE_REF = new TypeReference<Map<String, Object>>() {
+        private static final TypeReference<Map<String, Object>> VALUE_TYPE_REF = new TypeReference<>() {
         };
 
         @Override
@@ -176,7 +176,7 @@ public class Config {
             final Map<String, Object> config = jsonParser.readValueAs(VALUE_TYPE_REF);
             final ImmutableListMultimap.Builder<String, RuleConfig> ruleConfigs = new ImmutableListMultimap.Builder<>();
             config.forEach((key, value) -> {
-                if (value instanceof List list) {
+                if (value instanceof List<?> list) {
                     list.forEach(item -> populateConfigValue(ruleConfigs, key, item));
                 } else {
                     populateConfigValue(ruleConfigs, key, value);
