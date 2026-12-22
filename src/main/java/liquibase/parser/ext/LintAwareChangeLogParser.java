@@ -107,7 +107,7 @@ public class LintAwareChangeLogParser implements ChangeLogParser {
     private void checkForFilesNotIncluded(Config config, ResourceAccessor resourceAccessor) throws ChangeLogParseException {
         RuleConfig ruleConfig = config.getEnabledRuleConfig("file-not-included").stream().findAny().orElse(null);
         if (ruleConfig != null) {
-            String fileExtension = rootPhysicalChangeLogLocation.substring(rootPhysicalChangeLogLocation.lastIndexOf('.'));
+            String fileExtension = rootPhysicalChangeLogLocation.substring(rootPhysicalChangeLogLocation.lastIndexOf("."));
             if (ruleConfig.getValues() == null || ruleConfig.getValues().isEmpty()) {
                 throw new IllegalArgumentException("values not configured for rule `file-not-included`");
             }

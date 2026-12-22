@@ -24,7 +24,7 @@ public class PatternChecker {
     }
 
     public boolean check(String value, Object subject) {
-        if (value == null || value.isEmpty()) {
+        if (value == null || value.equals("")) {
             return false;
         }
         if (ruleConfig.getPatternString().contains(DYNAMIC_VALUE)) {

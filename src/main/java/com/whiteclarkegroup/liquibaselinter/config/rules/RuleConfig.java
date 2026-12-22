@@ -94,7 +94,7 @@ public class RuleConfig {
     }
 
     public boolean hasPattern() {
-        return patternString != null && !patternString.isEmpty();
+        return patternString != null && !patternString.equals("");
     }
 
     public String getEnableAfter() {

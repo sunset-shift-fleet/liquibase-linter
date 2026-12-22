@@ -50,12 +50,12 @@ public class ConsoleReporter implements Reporter {
     }
 
     private void printToConsole(StringBuilder output) {
-        System.out.println(output);
+        System.out.println(output.toString());
     }
 
     private void printChangeSetLine(StringBuilder output, String changeSetId) {
         if (!changeSetId.isEmpty()) {
-            output.append("changeSet '").append(changeSetId).append('\'');
+            output.append("changeSet '").append(changeSetId).append("'");
             output.append(NEW_LINE);
         }
     }
